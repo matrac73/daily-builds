@@ -1,0 +1,12 @@
+{
+  "name": "themewright",
+  "version": "1.0.0",
+  "description": "Design accessible browser themes and export them as installable Chrome and Firefox extensions.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "test": "node --test"
+  }
+}
