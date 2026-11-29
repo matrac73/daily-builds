@@ -62,6 +62,13 @@ test('buildManifest picks the right flavour', () => {
   assert.deepEqual(buildManifest(theme, 'chrome'), chromeManifest(theme));
 });
 
+test('manifestJson stays valid JSON and keeps RGB triplets on one line', () => {
+  const json = manifestJson(theme, 'chrome');
+  assert.deepEqual(JSON.parse(json), chromeManifest(theme));
+  assert.ok(json.includes('"frame": [20, 22, 31],'));
+  assert.ok(json.endsWith('}\n'));
+});
+
 test('themePackage bundles a parseable manifest.json', () => {
   const pkg = themePackage(theme, 'firefox');
   assert.equal(pkg.filename, 'midnight-ink-firefox-theme.zip');

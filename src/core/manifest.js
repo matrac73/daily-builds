@@ -83,8 +83,10 @@ export function buildManifest(theme, target) {
   return target === 'firefox' ? firefoxManifest(theme) : chromeManifest(theme);
 }
 
+/** Pretty-printed manifest, with RGB triplets kept on one line. */
 export function manifestJson(theme, target) {
-  return JSON.stringify(buildManifest(theme, target), null, 2) + '\n';
+  const json = JSON.stringify(buildManifest(theme, target), null, 2);
+  return json.replace(/\[\s+(\d+),\s+(\d+),\s+(\d+)\s+\]/g, '[$1, $2, $3]') + '\n';
 }
 
 /** Archive name and file list for a ready-to-install theme. */
