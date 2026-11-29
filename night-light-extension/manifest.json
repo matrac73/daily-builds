@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Themewright Night Light",
+  "version": "1.0.0",
+  "description": "A warm blue-light filter for every page. Turns on automatically at night, or whenever you toggle it.",
+  "permissions": ["storage", "alarms"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Night Light",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
