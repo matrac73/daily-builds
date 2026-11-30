@@ -1,0 +1,11 @@
+{
+  "name": "dynamic-css-variables",
+  "version": "1.0.0",
+  "description": "A login form restyled at runtime by rewriting CSS custom properties.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  }
+}

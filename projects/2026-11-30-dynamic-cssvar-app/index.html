@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dynamic CSS Variables</title>
+    <meta name="description" content="A login form whose text boxes are restyled at runtime by changing CSS custom properties.">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Dynamic CSS Variables</h1>
+        <p>
+          A login form styled entirely through CSS custom properties.
+          Validation never touches a class or a colour directly: it only
+          rewrites <code>--field-*</code> variables on the offending field.
+        </p>
+      </header>
+
+      <form id="login-form" class="card" novalidate>
+        <div class="field" data-field="userId">
+          <label for="userId">User ID</label>
+          <input id="userId" name="userId" type="text" autocomplete="username"
+                 autocapitalize="none" spellcheck="false" autofocus>
+        </div>
+
+        <div class="field" data-field="password">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password">
+        </div>
+
+        <ul id="feedback" role="status" aria-live="polite" data-kind="idle"></ul>
+
+        <div class="actions">
+          <button type="reset">Cancel</button>
+          <button type="submit" class="primary">Login</button>
+        </div>
+
+        <p class="hint">
+          Demo credentials: <code>testuser</code> / <code>mypassword</code>
+        </p>
+      </form>
+
+      <section class="card" aria-labelledby="inspector-title">
+        <h2 id="inspector-title">Live variables</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Variable</th>
+                <th scope="col">Value</th>
+                <th scope="col">Source</th>
+              </tr>
+            </thead>
+            <tbody id="inspector-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
