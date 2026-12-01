@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A tiny drawing app: brush, eraser, shapes, undo/redo, PNG/JPG export and sharing." />
+    <title>Sketchpad — a tiny drawing app</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <header class="toolbar" role="toolbar" aria-label="Drawing tools">
+      <h1>Sketchpad</h1>
+
+      <div class="group" role="group" aria-label="Tool">
+        <button type="button" class="tool" data-tool="brush" title="Brush (B)" aria-label="Brush">
+          <svg viewBox="0 0 24 24"><path d="M4 20c0-3 2-4 4-4s3 1 3 3-2 3-7 1Z" /><path d="M10 15 19 4l2 2-10 10" /></svg>
+        </button>
+        <button type="button" class="tool" data-tool="eraser" title="Eraser (E)" aria-label="Eraser">
+          <svg viewBox="0 0 24 24"><path d="m4 15 9-9 7 7-6 6H8l-4-4Z" /><path d="m9 10 7 7M8 19h13" /></svg>
+        </button>
+        <button type="button" class="tool" data-tool="line" title="Line (L)" aria-label="Line">
+          <svg viewBox="0 0 24 24"><path d="M4 20 20 4" /></svg>
+        </button>
+        <button type="button" class="tool" data-tool="rect" title="Rectangle (R)" aria-label="Rectangle">
+          <svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1" /></svg>
+        </button>
+        <button type="button" class="tool" data-tool="ellipse" title="Ellipse (O)" aria-label="Ellipse">
+          <svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="7" /></svg>
+        </button>
+        <button type="button" class="tool" data-tool="star" title="Star (S)" aria-label="Star">
+          <svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L12 16.8 6.4 20l1.4-6.2L3 9.5l6.4-.6L12 3Z" /></svg>
+        </button>
+      </div>
+
+      <div class="group" role="group" aria-label="Color">
+        <button type="button" class="swatch" data-color="#1e1e2e" aria-label="Ink"></button>
+        <button type="button" class="swatch" data-color="#e03131" aria-label="Red"></button>
+        <button type="button" class="swatch" data-color="#f08c00" aria-label="Orange"></button>
+        <button type="button" class="swatch" data-color="#ffd43b" aria-label="Yellow"></button>
+        <button type="button" class="swatch" data-color="#2f9e44" aria-label="Green"></button>
+        <button type="button" class="swatch" data-color="#1971c2" aria-label="Blue"></button>
+        <button type="button" class="swatch" data-color="#9c36b5" aria-label="Purple"></button>
+        <input type="color" id="color" value="#1e1e2e" title="Custom color" aria-label="Custom color" />
+      </div>
+
+      <div class="group">
+        <label for="size">Size</label>
+        <input type="range" id="size" min="1" max="80" value="8" />
+        <output id="size-value" for="size"></output>
+        <label class="check"><input type="checkbox" id="fill" /> Fill shapes</label>
+      </div>
+
+      <div class="group" role="group" aria-label="History">
+        <button type="button" id="undo" title="Undo (Ctrl+Z)">Undo</button>
+        <button type="button" id="redo" title="Redo (Ctrl+Y)">Redo</button>
+        <button type="button" id="clear" class="danger">Clear</button>
+      </div>
+
+      <div class="group" role="group" aria-label="Export">
+        <button type="button" id="save-png">Save PNG</button>
+        <button type="button" id="save-jpg">Save JPG</button>
+        <button type="button" id="share" class="primary">Share</button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <div class="board">
+        <canvas id="board" width="1600" height="1000"></canvas>
+        <canvas id="overlay" width="1600" height="1000" aria-label="Drawing canvas"></canvas>
+      </div>
+    </main>
+
+    <p id="status" role="status" aria-live="polite"></p>
+  </body>
+</html>
