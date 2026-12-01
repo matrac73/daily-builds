@@ -444,5 +444,19 @@
                   ],
         "code":  "https://github.com/matrac73/daily-builds/tree/main/projects/2026-11-30-dynamic-cssvar-app",
         "demo":  "https://matrac73.github.io/daily-builds/projects/2026-11-30-dynamic-cssvar-app/"
+    },
+    {
+        "date":  "2026-12-01",
+        "title":  "Sketchpad",
+        "tagline":  "A tiny no-build drawing app: brush, eraser, shapes, undo/redo, PNG/JPG export and native sharing.",
+        "stack":  [
+                      "JavaScript",
+                      "HTML",
+                      "CSS",
+                      "Canvas API",
+                      "Node.js test runner"
+                  ],
+        "code":  "https://github.com/matrac73/daily-builds/tree/main/projects/2026-12-01-drawing-app",
+        "demo":  "https://matrac73.github.io/daily-builds/projects/2026-12-01-drawing-app/"
     }
 ]
