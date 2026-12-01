@@ -1,0 +1,12 @@
+{
+  "name": "sketchpad",
+  "version": "1.0.0",
+  "description": "A tiny no-build drawing app: brush, eraser, shapes, undo/redo, PNG/JPG export and sharing.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "test": "node --test"
+  }
+}
