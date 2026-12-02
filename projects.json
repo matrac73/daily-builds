@@ -458,5 +458,19 @@
                   ],
         "code":  "https://github.com/matrac73/daily-builds/tree/main/projects/2026-12-01-drawing-app",
         "demo":  "https://matrac73.github.io/daily-builds/projects/2026-12-01-drawing-app/"
+    },
+    {
+        "date":  "2026-12-03",
+        "title":  "Lorem Ipsum Generator",
+        "tagline":  "Seedable lorem ipsum generator: zero-dependency Python CLI and static web app producing identical output.",
+        "stack":  [
+                      "Python",
+                      "pytest",
+                      "JavaScript",
+                      "HTML",
+                      "CSS"
+                  ],
+        "code":  "https://github.com/matrac73/daily-builds/tree/main/projects/2026-12-03-lorem-ipsum-generator",
+        "demo":  "https://matrac73.github.io/daily-builds/projects/2026-12-03-lorem-ipsum-generator/"
     }
 ]
