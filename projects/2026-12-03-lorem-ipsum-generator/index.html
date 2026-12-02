@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lorem Ipsum Generator</title>
+    <meta name="description" content="Generate and copy lorem ipsum placeholder text: paragraphs, sentences or words, reproducible with a seed.">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Lorem Ipsum Generator</h1>
+        <p class="lede">Placeholder copy for mock-ups, layouts and prototypes.</p>
+      </header>
+
+      <form id="controls" novalidate>
+        <div class="field">
+          <label for="count">How many</label>
+          <input id="count" name="count" type="number" min="1" max="1000" step="1" value="5" inputmode="numeric" required>
+        </div>
+        <div class="field">
+          <label for="unit">Of</label>
+          <select id="unit" name="unit">
+            <option value="paragraphs" selected>Paragraphs</option>
+            <option value="sentences">Sentences</option>
+            <option value="words">Words</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="seed">Seed <span class="hint">(optional)</span></label>
+          <input id="seed" name="seed" type="number" min="0" max="4294967295" step="1" placeholder="random" inputmode="numeric">
+        </div>
+        <label class="check">
+          <input id="classic" name="classic" type="checkbox" checked>
+          Start with “Lorem ipsum dolor sit amet…”
+        </label>
+        <label class="check">
+          <input id="html" name="html" type="checkbox">
+          Copy as HTML <code>&lt;p&gt;</code> tags
+        </label>
+        <div class="actions">
+          <button type="submit" class="primary">Generate</button>
+          <button type="button" id="copy">Copy</button>
+        </div>
+        <p id="error" class="error" role="alert" hidden></p>
+      </form>
+
+      <p id="status" class="status" aria-live="polite"></p>
+      <section id="output" class="output" aria-label="Generated text" tabindex="0"></section>
+
+      <footer>
+        Same seed, same text — also from the command line:
+        <code id="command"></code>
+      </footer>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
