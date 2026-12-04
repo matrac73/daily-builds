@@ -1,0 +1,16 @@
+{
+  "name": "this-or-that-game",
+  "version": "1.0.0",
+  "description": "This or That: pick your favourite of two procedurally generated monsters and watch the leaderboard evolve.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Mathieu Ract",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test"
+  }
+}
