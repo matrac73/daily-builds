@@ -20,8 +20,8 @@ const TOPPERS = ['horns', 'ears', 'antennae', 'none'];
 const MOUTHS = ['smile', 'open', 'fangs', 'oh'];
 const PATTERNS = ['belly', 'spots', 'plain'];
 
-const NAME_STARTS = ['Blo', 'Fuz', 'Gri', 'Mo', 'Nib', 'Zor', 'Pip', 'Wob', 'Sni', 'Kra', 'Dum', 'Yub'];
-const NAME_ENDS = ['bble', 'zle', 'mpo', 'ggo', 'kins', 'bert', 'loo', 'nix', 'ster', 'po', 'dle', 'wick'];
+const NAME_STARTS = ['Blo', 'Fuz', 'Gri', 'Mo', 'Nib', 'Zor', 'Pip', 'Wob', 'Sni', 'Tiko', 'Bim', 'Yub'];
+const NAME_ENDS = ['bble', 'zle', 'zo', 'ggo', 'kins', 'bert', 'loo', 'nix', 'ster', 'po', 'dle', 'wick'];
 
 /** Draws the same markup on both sides of the vertical axis. */
 const mirrored = (markup) => `${markup}<g transform="matrix(-1 0 0 1 200 0)">${markup}</g>`;
