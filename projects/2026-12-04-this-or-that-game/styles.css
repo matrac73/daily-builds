@@ -1,0 +1,344 @@
+:root {
+  --bg: #17142a;
+  --surface: #221e3a;
+  --surface-raised: #2c2749;
+  --text: #f3f0ff;
+  --muted: #a9a3c7;
+  --accent: #a78bfa;
+  --accent-strong: #fbbf24;
+  --radius: 22px;
+  --swap: 420ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% -10%, #33295f 0%, var(--bg) 60%) fixed;
+  color: var(--text);
+  font-family: ui-rounded, 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+
+.page {
+  width: min(100% - 2rem, 46rem);
+  margin-inline: auto;
+  padding-block: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+.intro {
+  text-align: center;
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 8vw, 3.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.intro em {
+  color: var(--accent-strong);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.intro p {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+}
+
+kbd {
+  padding: 0.1em 0.45em;
+  border: 1px solid #4a4370;
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85em;
+}
+
+/* Matchup */
+
+.arena {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(0.5rem, 2.5vw, 1.25rem);
+  margin-top: clamp(1.5rem, 5vw, 2.5rem);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border: 3px solid transparent;
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.35);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-6px) rotate(-1deg);
+  border-color: var(--accent);
+  box-shadow: 0 18px 38px rgb(0 0 0 / 0.45);
+}
+
+.card[data-side='1']:hover,
+.card[data-side='1']:focus-visible {
+  transform: translateY(-6px) rotate(1deg);
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--accent-strong);
+  outline-offset: 3px;
+}
+
+.card__art {
+  display: block;
+  aspect-ratio: 1;
+}
+
+.card__art svg,
+.board__avatar svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.card__name {
+  padding: 0.7rem 0.5rem 0.8rem;
+  font-size: clamp(1rem, 3.6vw, 1.35rem);
+  font-weight: 700;
+}
+
+.versus {
+  display: grid;
+  place-items: center;
+  width: clamp(2.4rem, 8vw, 3.4rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent-strong);
+  color: #2a1e00;
+  font-style: italic;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.4);
+}
+
+.arena.is-locked .card {
+  pointer-events: none;
+}
+
+.card.is-chosen {
+  animation: chosen var(--swap) ease forwards;
+}
+
+.card.is-rejected {
+  animation: rejected var(--swap) ease forwards;
+}
+
+.card.is-entering {
+  animation: enter var(--swap) cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+}
+
+.card.is-entering[data-side='1'] {
+  animation-name: enter-right;
+}
+
+@keyframes chosen {
+  40% {
+    transform: scale(1.06);
+    border-color: var(--accent-strong);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.02) translateY(-14px);
+    border-color: var(--accent-strong);
+    opacity: 0;
+  }
+}
+
+@keyframes rejected {
+  100% {
+    transform: scale(0.82) translateY(24px) rotate(4deg);
+    opacity: 0;
+  }
+}
+
+@keyframes enter {
+  0% {
+    transform: translateX(-40px) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes enter-right {
+  0% {
+    transform: translateX(40px) scale(0.92);
+    opacity: 0;
+  }
+}
+
+.tally {
+  min-height: 1.5em;
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Leaderboard */
+
+.board {
+  margin-top: clamp(1.5rem, 5vw, 2.5rem);
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.board__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.board__head h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.reset {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #4a4370;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.reset:hover,
+.reset:focus-visible {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.reset:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.board__empty {
+  margin: 1rem 0 0;
+  color: var(--muted);
+}
+
+.board__list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.board__list:empty {
+  display: none;
+}
+
+.board__row {
+  display: grid;
+  grid-template-columns: 1.6rem 2.75rem 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.45rem 0.75rem 0.45rem 0.5rem;
+  border-radius: 14px;
+  background: var(--surface-raised);
+}
+
+.board__rank {
+  color: var(--muted);
+  font-weight: 700;
+  text-align: center;
+}
+
+.board__row:first-child .board__rank {
+  color: var(--accent-strong);
+}
+
+.board__avatar {
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.board__info {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.2rem 0.75rem;
+  align-items: baseline;
+}
+
+.board__name {
+  font-weight: 700;
+}
+
+.board__score {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.board__meter {
+  grid-column: 1 / -1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.board__meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+  transition: width 400ms ease;
+}
+
+.outro {
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .board__meter span {
+    transition: none;
+  }
+
+  .card.is-chosen,
+  .card.is-rejected,
+  .card.is-entering {
+    animation: none;
+  }
+}
