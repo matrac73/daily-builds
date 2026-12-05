@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Simulate a take-away restaurant: customers, order taker, cook and server, driven by native Promises."
+    />
+    <title>Fast Food Simulator</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍔</text></svg>"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <header class="page-header">
+      <p class="eyebrow">Promises on the grill</p>
+      <h1>🍔 Fast Food Simulator</h1>
+      <p class="lede">
+        Customers arrive at a constant rate, place an order, and wait for it to be cooked and
+        announced. Tune the timings and watch where the queue builds up.
+      </p>
+    </header>
+
+    <main>
+      <ff-app></ff-app>
+      <noscript>This simulator needs JavaScript to run.</noscript>
+    </main>
+
+    <footer class="page-footer">
+      Every wait in this restaurant is a native <code>Promise</code> — no <code>async</code>/<code>await</code>,
+      no simulation library.
+    </footer>
+  </body>
+</html>
