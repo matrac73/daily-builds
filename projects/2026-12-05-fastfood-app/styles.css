@@ -1,0 +1,96 @@
+/* Design tokens: custom properties inherit into every component's shadow DOM. */
+:root {
+  color-scheme: light dark;
+  --bg: #fff6ea;
+  --surface: #ffffff;
+  --lane: #fbeedb;
+  --ink: #2b1d14;
+  --muted: #75655a;
+  --line: #ead7c0;
+  --accent: #c8102e;
+  --accent-ink: #ffffff;
+  --mustard: #ffc93c;
+  --mustard-ink: #3b2a00;
+  --danger: #b3261e;
+  --ok: #1d7a46;
+  --radius: 16px;
+  --shadow: 0 1px 2px rgb(60 30 0 / 6%), 0 8px 24px rgb(60 30 0 / 6%);
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1411;
+    --surface: #271d18;
+    --lane: #33261f;
+    --ink: #f8ecdf;
+    --muted: #bba898;
+    --line: #47362c;
+    --accent: #ff5d73;
+    --accent-ink: #1b1411;
+    --danger: #ff8a80;
+    --ok: #6fd69b;
+    --shadow: none;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+.page-header,
+main,
+.page-footer {
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0.1rem 0 0.4rem;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--muted);
+}
+
+.page-footer {
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+code {
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background: var(--lane);
+  font-size: 0.95em;
+}
