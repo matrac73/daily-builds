@@ -1,0 +1,12 @@
+{
+  "name": "fast-food-simulator",
+  "version": "1.0.0",
+  "description": "A take-away restaurant simulation built with native Promises and Web Components.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx --yes serve ."
+  }
+}
