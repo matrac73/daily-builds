@@ -1,0 +1,12 @@
+{
+  "name": "cause-effect",
+  "version": "1.0.0",
+  "description": "A dependency-free master-detail people directory: click a name, see the details.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx --yes serve ."
+  }
+}
