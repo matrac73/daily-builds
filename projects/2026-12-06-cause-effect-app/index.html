@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="CauseEffect: a master-detail people directory in plain HTML, CSS and JavaScript."
+    />
+    <title>CauseEffect · People directory</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <h1>Cause<span>Effect</span></h1>
+      <p>Click a name — the cause. Watch the details update — the effect.</p>
+    </header>
+
+    <main class="layout">
+      <nav class="summary" aria-label="People">
+        <label class="search">
+          <span class="visually-hidden">Filter people by name, city or country</span>
+          <input
+            id="search"
+            type="search"
+            placeholder="Filter by name, city or country"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </label>
+        <p id="count" class="count" role="status"></p>
+        <ul id="people" class="people"></ul>
+      </nav>
+
+      <section id="detail" class="detail" aria-live="polite" aria-label="Person details"></section>
+    </main>
+
+    <footer class="colophon">
+      <p>
+        Fictional test data · Use <kbd>↑</kbd> <kbd>↓</kbd> to move through the list and
+        <kbd>Enter</kbd> to select
+      </p>
+    </footer>
+  </body>
+</html>
