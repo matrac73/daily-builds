@@ -1,0 +1,15 @@
+{
+  "name": "dollars-to-cents",
+  "version": "1.0.0",
+  "description": "Convert a dollar amount to cents and the fewest quarters, dimes, nickels and pennies.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx --yes serve ."
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

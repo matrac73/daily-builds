@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Convert a dollar amount to cents and the fewest quarters, dimes, nickels and pennies." />
+    <meta name="color-scheme" content="light dark" />
+    <title>Dollars to Cents</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23c9792f'/%3E%3Ctext x='50' y='68' font-size='52' font-family='Georgia,serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%C2%A2%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <header>
+        <h1>Dollars to Cents</h1>
+        <p class="lede">Type a dollar amount to see it in cents — and in the fewest coins that add up to it.</p>
+      </header>
+
+      <form id="converter" novalidate>
+        <label for="amount">Dollar amount</label>
+        <div class="field">
+          <span class="field__prefix" aria-hidden="true">$</span>
+          <input
+            id="amount"
+            name="amount"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="0.00"
+            aria-describedby="error"
+            autofocus
+          />
+        </div>
+        <p id="error" class="error" role="alert"></p>
+
+        <div class="examples" aria-label="Examples">
+          <span class="examples__label">Try</span>
+          <button type="button" data-example="0.58">$0.58</button>
+          <button type="button" data-example="2.75">$2.75</button>
+          <button type="button" data-example="19.99">$19.99</button>
+          <button type="button" data-example="1,234.56">$1,234.56</button>
+        </div>
+      </form>
+
+      <section class="result" aria-live="polite" aria-atomic="true">
+        <p class="result__label">Total</p>
+        <p class="result__total"><output id="total" for="amount">0</output> <span id="total-unit">cents</span></p>
+        <p id="summary" class="result__summary"></p>
+      </section>
+
+      <section aria-labelledby="coins-heading">
+        <h2 id="coins-heading">Fewest coins</h2>
+        <ul id="coins" class="coins"></ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Greedy change-making with exact integer math · no frameworks, no build step
+    </footer>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
