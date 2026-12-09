@@ -8,6 +8,7 @@ Every morning a scheduled job hands an idea to [Claude Code](https://claude.com/
 
 | Date | Project | What it does | Stack | Demo |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 | [**Battleship Bot**](https://github.com/matrac73/daily-builds/tree/main/projects/2026-12-09-battleship-bot) | Discord bot and terminal game to hunt a hidden fleet with `bb` chat commands and stdlib-only PNG board cards. | Python 3 · Standard library (zlib, struct, argparse) · discord.py (optional) · pytest | — |
 | 2026-12-08 | [**Dollars to Cents**](https://github.com/matrac73/daily-builds/tree/main/projects/2026-12-08-dollars-to-cents-app) | Convert a dollar amount to cents and the fewest quarters, dimes, nickels and pennies, with exact integer math. | JavaScript · HTML · CSS · ES modules · Node.js test runner | [demo](https://matrac73.github.io/daily-builds/projects/2026-12-08-dollars-to-cents-app/) |
 | 2026-12-07 | [**Shuffle Deck**](https://github.com/matrac73/daily-builds/tree/main/projects/2026-12-07-shuffle-deck-app) | Terminal benchmark racing Python's built-in RNG, Xorshift and WELL512a by shuffling a deck of cards. | Python · rich · pytest | — |
 | 2026-12-06 | [**CauseEffect**](https://github.com/matrac73/daily-builds/tree/main/projects/2026-12-06-cause-effect-app) | A dependency-free master-detail people directory: click a name, see the details. Plain HTML, CSS and ES modules. | JavaScript · HTML · CSS · Node.js test runner | [demo](https://matrac73.github.io/daily-builds/projects/2026-12-06-cause-effect-app/) |

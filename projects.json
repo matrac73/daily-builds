@@ -540,5 +540,18 @@
                   ],
         "code":  "https://github.com/matrac73/daily-builds/tree/main/projects/2026-12-08-dollars-to-cents-app",
         "demo":  "https://matrac73.github.io/daily-builds/projects/2026-12-08-dollars-to-cents-app/"
+    },
+    {
+        "date":  "2026-12-09",
+        "title":  "Battleship Bot",
+        "tagline":  "Discord bot and terminal game to hunt a hidden fleet with `bb` chat commands and stdlib-only PNG board cards.",
+        "stack":  [
+                      "Python 3",
+                      "Standard library (zlib, struct, argparse)",
+                      "discord.py (optional)",
+                      "pytest"
+                  ],
+        "code":  "https://github.com/matrac73/daily-builds/tree/main/projects/2026-12-09-battleship-bot",
+        "demo":  null
     }
 ]
