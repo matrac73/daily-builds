@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Secrets
+.env
+
+# Board cards saved by `play --card`
+*.png
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
