@@ -553,5 +553,19 @@
                   ],
         "code":  "https://github.com/matrac73/daily-builds/tree/main/projects/2026-12-09-battleship-bot",
         "demo":  null
+    },
+    {
+        "date":  "2026-12-10",
+        "title":  "Voting App",
+        "tagline":  "A no-build polling app: sign in with a name, vote once per poll and see the results instantly.",
+        "stack":  [
+                      "JavaScript",
+                      "HTML",
+                      "CSS",
+                      "Node.js (node --test)",
+                      "localStorage"
+                  ],
+        "code":  "https://github.com/matrac73/daily-builds/tree/main/projects/2026-12-10-voting-app",
+        "demo":  "https://matrac73.github.io/daily-builds/projects/2026-12-10-voting-app/"
     }
 ]
