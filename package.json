@@ -1,0 +1,16 @@
+{
+  "name": "voting-app",
+  "version": "1.0.0",
+  "description": "A no-build polling app: sign in with a name, vote once per poll, see the results.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Mathieu Ract",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "npx --yes serve .",
+    "test": "node --test"
+  }
+}
