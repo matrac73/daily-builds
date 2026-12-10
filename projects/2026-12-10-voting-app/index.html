@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Sign in with a name, vote once per poll and see the results." />
+    <meta name="color-scheme" content="light dark" />
+    <title>Voting App</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <h1>Voting App</h1>
+        <p>One person, one vote per poll. Vote to reveal the results.</p>
+      </div>
+
+      <form id="sign-in" class="session" hidden>
+        <label class="visually-hidden" for="voter-name">Your name</label>
+        <input id="voter-name" name="name" maxlength="30" placeholder="Your name" autocomplete="nickname" required />
+        <button type="submit" class="primary">Sign in</button>
+      </form>
+
+      <div id="signed-in" class="session" hidden>
+        <span>Signed in as <strong id="current-user"></strong></span>
+        <button type="button" id="sign-out">Sign out</button>
+      </div>
+    </header>
+
+    <p id="notice" class="notice" role="status" aria-live="polite"></p>
+
+    <main>
+      <section aria-labelledby="polls-title">
+        <h2 id="polls-title" class="visually-hidden">Polls</h2>
+        <div id="polls" class="polls"></div>
+      </section>
+
+      <section class="card" aria-labelledby="new-poll-title">
+        <h2 id="new-poll-title">Start a poll</h2>
+        <form id="new-poll">
+          <fieldset id="new-poll-fields">
+            <label for="poll-question">Question</label>
+            <input id="poll-question" name="question" maxlength="120" placeholder="What should we have for lunch?" required />
+
+            <label for="poll-options">Options <small>(one per line, 2 to 8)</small></label>
+            <textarea id="poll-options" name="options" rows="4" placeholder="Pizza&#10;Sushi&#10;Salad" required></textarea>
+
+            <button type="submit" class="primary">Create poll</button>
+          </fieldset>
+          <p id="new-poll-hint" class="hint">Sign in to start your own poll.</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Polls and votes are stored in this browser only (localStorage).</p>
+    </footer>
+  </body>
+</html>
