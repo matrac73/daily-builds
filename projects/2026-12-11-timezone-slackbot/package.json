@@ -1,0 +1,12 @@
+{
+  "name": "timezone-slackbot",
+  "version": "1.0.0",
+  "description": "A Slack-style /tz command that charts your teammates' time zones, built with vanilla Web Components.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "test": "node --test"
+  }
+}
