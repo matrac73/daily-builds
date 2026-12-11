@@ -1,0 +1,76 @@
+/* Design tokens — custom properties cross shadow boundaries, so every component reads these. */
+:root {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+
+  --surface: #ffffff;
+  --surface-raised: #f6f6f8;
+  --text: #1d1c1d;
+  --text-muted: #616061;
+  --border: #dddde1;
+  --accent: #1264a3;
+  --accent-contrast: #ffffff;
+  --danger: #c0143c;
+  --warning-bg: #fff4d6;
+  --warning-text: #6b4a00;
+
+  --sidebar: #3f0e40;
+  --sidebar-text: #e9dcea;
+  --sidebar-muted: #b9a3ba;
+  --sidebar-hover: #5a2a5b;
+  --sidebar-field: #2c0a2d;
+
+  --row: #ffffff;
+  --row-alt: #eef3f9;
+  --grid-line: #e3e6ec;
+  --you: rgba(18, 100, 163, 0.12);
+  --marker: #007a5a;
+  --marker-text: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #1a1d21;
+    --surface-raised: #222529;
+    --text: #e8e8e8;
+    --text-muted: #a3a5a8;
+    --border: #35373b;
+    --accent: #4aa3e0;
+    --accent-contrast: #0b1a26;
+    --danger: #ff6b81;
+    --warning-bg: #3d3212;
+    --warning-text: #f5d58a;
+
+    --sidebar: #19171d;
+    --sidebar-text: #d7d4da;
+    --sidebar-muted: #96939b;
+    --sidebar-hover: #2b2830;
+    --sidebar-field: #100f13;
+
+    --row: #1f2226;
+    --row-alt: #282c33;
+    --grid-line: #33373e;
+    --you: rgba(74, 163, 224, 0.16);
+    --marker: #2bac76;
+    --marker-text: #06170f;
+  }
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* The component lays itself out (see :host in tz-app.js); the page only sizes it. */
+tz-app {
+  height: 100dvh;
+}
