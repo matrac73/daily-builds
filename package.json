@@ -1,0 +1,16 @@
+{
+  "name": "roman-to-decimal-converter",
+  "version": "1.0.0",
+  "description": "Two-way Roman numeral / decimal converter that runs in the browser with no build step.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Mathieu Ract",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
