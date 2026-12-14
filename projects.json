@@ -582,5 +582,19 @@
                   ],
         "code":  "https://github.com/matrac73/daily-builds/tree/main/projects/2026-12-11-timezone-slackbot",
         "demo":  "https://matrac73.github.io/daily-builds/projects/2026-12-11-timezone-slackbot/"
+    },
+    {
+        "date":  "2026-12-14",
+        "title":  "Roman ⇄ Decimal Converter",
+        "tagline":  "Two-way Roman numeral / decimal converter with live results, helpful errors and a place-value breakdown. No build step.",
+        "stack":  [
+                      "JavaScript",
+                      "HTML",
+                      "CSS",
+                      "ES modules",
+                      "node:test"
+                  ],
+        "code":  "https://github.com/matrac73/daily-builds/tree/main/projects/2026-12-14-roman-to-decimal-converter",
+        "demo":  "https://matrac73.github.io/daily-builds/projects/2026-12-14-roman-to-decimal-converter/"
     }
 ]
