@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Convert Roman numerals to decimal numbers and back, instantly, with a place-by-place breakdown."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>Roman ⇄ Decimal Converter</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <main class="card">
+      <header class="intro">
+        <p class="eyebrow">SPQR · numeri</p>
+        <h1>Roman <span aria-hidden="true">⇄</span><span class="sr-only">to and from</span> Decimal</h1>
+        <p>Type a Roman numeral or a number — the direction is detected for you.</p>
+      </header>
+
+      <form id="converter" class="converter" novalidate>
+        <label for="value">Roman numeral or number (1–3999)</label>
+        <div class="field">
+          <input
+            id="value"
+            name="value"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            maxlength="24"
+            placeholder="MCMXCIV or 1994"
+            aria-describedby="error"
+            autofocus
+          />
+          <button type="submit">Convert</button>
+        </div>
+        <p id="error" class="error" role="alert" hidden></p>
+      </form>
+
+      <section class="result" aria-live="polite" aria-atomic="true">
+        <p id="direction" class="result-label">Result</p>
+        <output id="result" class="result-value" for="value">—</output>
+        <ol id="breakdown" class="breakdown" aria-label="Breakdown by place value"></ol>
+      </section>
+
+      <section class="examples" aria-labelledby="examples-title">
+        <h2 id="examples-title">Try one</h2>
+        <ul id="examples">
+          <li><button type="button" data-example="XIV">XIV</button></li>
+          <li><button type="button" data-example="MCMXCIV">MCMXCIV</button></li>
+          <li><button type="button" data-example="2026">2026</button></li>
+          <li><button type="button" data-example="3999">3999</button></li>
+          <li><button type="button" data-example="IIII">IIII</button></li>
+        </ul>
+      </section>
+
+      <details class="reference">
+        <summary>Symbols and rules</summary>
+        <dl class="symbols">
+          <div><dt>I</dt><dd>1</dd></div>
+          <div><dt>V</dt><dd>5</dd></div>
+          <div><dt>X</dt><dd>10</dd></div>
+          <div><dt>L</dt><dd>50</dd></div>
+          <div><dt>C</dt><dd>100</dd></div>
+          <div><dt>D</dt><dd>500</dd></div>
+          <div><dt>M</dt><dd>1000</dd></div>
+        </dl>
+        <ul class="rules">
+          <li>Symbols are written from largest to smallest and added together: <b>VIII</b> = 5 + 3.</li>
+          <li>A smaller symbol before a larger one is subtracted: <b>IV</b> = 4, <b>XC</b> = 90, <b>CM</b> = 900.</li>
+          <li>Only the standard spelling is accepted, so <b>IIII</b> is rejected in favour of <b>IV</b>.</li>
+          <li>The standard system covers 1 to 3999 — there is no zero.</li>
+        </ul>
+      </details>
+    </main>
+  </body>
+</html>
