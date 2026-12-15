@@ -4,7 +4,7 @@ from .data import BOUNDARY
 from .gru import softmax
 
 MIN_LENGTH = 3
-MAX_LENGTH = 16
+MAX_LENGTH = 20
 
 
 def generate_name(model, vocab, rng, prefix="", temperature=0.8,

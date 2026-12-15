@@ -39,12 +39,17 @@ def mean_loss(model, sequences):
 
 
 def train(names, vocab, rng, hidden_size=32, epochs=30, batch_size=8,
-          learning_rate=0.01, validation_fraction=0.1, on_epoch=None):
+          learning_rate=0.01, validation_fraction=0.1, patience=3, on_epoch=None):
     """Train a GRU on ``names``; return ``(model, history)``.
 
     A slice of the names is held out to measure how well the model generalises.
+    Training stops early once the validation loss has not improved for
+    ``patience`` epochs, and the returned model holds the weights of the best
+    epoch, the last entry of ``history``. Without a validation set, all
+    ``epochs`` are run.
+
     ``history`` has one ``{"epoch", "train_loss", "validation_loss"}`` dict per
-    epoch, also passed to ``on_epoch`` as training progresses.
+    kept epoch; ``on_epoch`` receives every epoch as training progresses.
     """
     sequences = [vocab.encode(name) for name in names]
     rng.shuffle(sequences)
@@ -56,6 +61,8 @@ def train(names, vocab, rng, hidden_size=32, epochs=30, batch_size=8,
     model = GRU.random(len(vocab), hidden_size, rng)
     optimizer = Adam(model.params, learning_rate)
     history = []
+    best_params = None
+    best_epoch = 0
     for epoch in range(1, epochs + 1):
         rng.shuffle(training)
         epoch_loss = 0.0
@@ -73,4 +80,14 @@ def train(names, vocab, rng, hidden_size=32, epochs=30, batch_size=8,
         history.append(entry)
         if on_epoch:
             on_epoch(entry)
+        if not validation:
+            continue
+        if not best_epoch or entry["validation_loss"] < history[best_epoch - 1]["validation_loss"]:
+            best_epoch = epoch
+            best_params = {name: [row[:] for row in mat] for name, mat in model.params.items()}
+        elif epoch - best_epoch >= patience:
+            break
+    if best_params is not None:
+        model.params = best_params
+        history = history[:best_epoch]
     return model, history

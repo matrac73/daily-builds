@@ -5,7 +5,7 @@ import pytest
 from namegen.data import Vocabulary
 from namegen.gru import GRU
 from namegen.sampling import generate_name, generate_names
-from namegen.training import train
+from namegen.training import mean_loss, train
 
 NAMES = ["anna", "hanna", "nana", "ana", "hana", "nan", "ann", "hannah"]
 
@@ -34,8 +34,26 @@ def test_training_reports_validation_loss_and_progress():
         NAMES, vocab, random.Random(0), hidden_size=4, epochs=2,
         validation_fraction=0.25, on_epoch=seen.append,
     )
-    assert seen == history
+    assert len(seen) == 2
+    assert history == seen[:len(history)]
     assert all(entry["validation_loss"] > 0 for entry in history)
+
+
+def test_early_stopping_keeps_the_best_epoch():
+    vocab = Vocabulary.from_names(NAMES)
+    seen = []
+    model, history = train(
+        NAMES, vocab, random.Random(0), hidden_size=8, epochs=200, batch_size=2,
+        learning_rate=0.05, validation_fraction=0.25, patience=2, on_epoch=seen.append,
+    )
+    losses = [entry["validation_loss"] for entry in seen]
+    assert len(seen) < 200
+    assert history[-1]["validation_loss"] == min(losses)
+    assert len(seen) == len(history) + 2
+
+    held_out = [vocab.encode(name) for name in NAMES]
+    random.Random(0).shuffle(held_out)
+    assert mean_loss(model, held_out[:2]) == pytest.approx(min(losses))
 
 
 def test_training_needs_names():
@@ -50,7 +68,7 @@ def test_generated_names_use_learned_letters_and_capitalisation(trained):
         name = generate_name(model, vocab, rng)
         assert name == name.capitalize()
         assert set(name.lower()) <= set(vocab.chars)
-        assert 3 <= len(name) <= 16
+        assert 3 <= len(name) <= 20
 
 
 def test_prefix_is_kept(trained):

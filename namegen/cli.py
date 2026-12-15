@@ -44,6 +44,8 @@ def build_parser():
     tr.add_argument("--batch-size", type=int, default=8, help="names per update (default: 8)")
     tr.add_argument("--learning-rate", type=float, default=0.01,
                     help="Adam learning rate (default: 0.01)")
+    tr.add_argument("--patience", type=int, default=3,
+                    help="stop after this many epochs without validation progress (default: 3)")
     tr.add_argument("--seed", type=int, default=0, help="random seed (default: 0)")
     return parser
 
@@ -83,11 +85,11 @@ def run_train(args):
     model, history = train(
         names, vocab, random.Random(args.seed), hidden_size=args.hidden,
         epochs=args.epochs, batch_size=args.batch_size,
-        learning_rate=args.learning_rate, on_epoch=report,
+        learning_rate=args.learning_rate, patience=args.patience, on_epoch=report,
     )
     meta = {"names_file": args.names.name, "names": len(names), **history[-1]}
     save_model(args.output, model, vocab, meta)
-    print(f"Saved {args.output}")
+    print(f"Saved {args.output} (weights from epoch {meta['epoch']})")
 
 
 def main(argv=None):
