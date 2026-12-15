@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GRU Name Generator</title>
+  <meta name="description" content="Invent new names with a character-level GRU neural network that runs in your browser.">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>GRU Name Generator</h1>
+      <p>Type the first two or three letters and a small recurrent neural network invents the rest, one letter at a time.</p>
+    </header>
+
+    <form id="generator" autocomplete="off">
+      <div class="field">
+        <label for="dataset">Trained on</label>
+        <select id="dataset">
+          <option value="people">First names</option>
+          <option value="dinosaurs">Dinosaurs</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="prefix">Starts with</label>
+        <input id="prefix" type="text" maxlength="6" placeholder="e.g. ma" spellcheck="false" autocapitalize="none">
+      </div>
+
+      <div class="field wide">
+        <label for="temperature">Creativity <output id="temperature-value" for="temperature"></output></label>
+        <input id="temperature" type="range" min="0.3" max="1.5" step="0.1" value="0.8">
+        <div class="scale"><span>safe</span><span>wild</span></div>
+      </div>
+
+      <label class="check wide">
+        <input id="novel" type="checkbox" checked>
+        Only names that are not in the training data
+      </label>
+
+      <button class="primary wide" type="submit">Generate names</button>
+    </form>
+
+    <p id="message" role="status" aria-live="polite"></p>
+    <ul id="results" aria-label="Generated names"></ul>
+
+    <footer>
+      <p id="model-info"></p>
+      <p>The model is a GRU written and trained in pure Python, without any machine-learning library. This page only loads the weights and samples from them.</p>
+    </footer>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
