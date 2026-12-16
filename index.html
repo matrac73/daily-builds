@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Draw cryptographically strong random numbers in any range — negatives, decimals and unique draws included." />
+    <meta name="color-scheme" content="light dark" />
+    <title>Random Number Generator</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main class="card">
+      <header>
+        <h1>Random Number Generator</h1>
+        <p class="lede">Pick a range, press generate. Both bounds are inclusive.</p>
+      </header>
+
+      <form id="generator" novalidate>
+        <div class="grid">
+          <label class="field">
+            <span>Minimum</span>
+            <input id="min" name="min" type="text" inputmode="text" autocomplete="off" value="1" required />
+          </label>
+          <label class="field">
+            <span>Maximum</span>
+            <input id="max" name="max" type="text" inputmode="text" autocomplete="off" value="100" required />
+          </label>
+          <label class="field">
+            <span>Decimal places</span>
+            <input id="decimals" name="decimals" type="number" min="0" max="10" step="1" value="0" required />
+          </label>
+          <label class="field">
+            <span>Quantity</span>
+            <input id="count" name="count" type="number" min="1" max="1000" step="1" value="1" required />
+          </label>
+        </div>
+
+        <label class="check">
+          <input id="unique" name="unique" type="checkbox" />
+          <span>No duplicates</span>
+        </label>
+
+        <p id="error" class="error" role="alert" hidden></p>
+
+        <button type="submit" class="primary">Generate</button>
+      </form>
+
+      <section class="result" aria-labelledby="result-title">
+        <div class="result-head">
+          <h2 id="result-title">Result</h2>
+          <button type="button" id="copy" class="ghost" hidden>Copy</button>
+        </div>
+        <output id="output" for="min max decimals count unique" aria-live="polite">
+          <span class="placeholder">—</span>
+        </output>
+        <p id="stats" class="stats" hidden></p>
+      </section>
+
+      <section class="history" aria-labelledby="history-title" id="history-section" hidden>
+        <div class="result-head">
+          <h2 id="history-title">History</h2>
+          <button type="button" id="clear" class="ghost">Clear</button>
+        </div>
+        <ol id="history"></ol>
+      </section>
+    </main>
+
+    <footer>
+      Randomness comes from your browser's
+      <a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues" rel="noopener">Web Crypto API</a>.
+      Nothing leaves this page.
+    </footer>
+  </body>
+</html>
