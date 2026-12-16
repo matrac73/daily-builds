@@ -1,0 +1,16 @@
+{
+  "name": "random-number-generator",
+  "version": "1.0.0",
+  "description": "A no-build web app that draws cryptographically strong random numbers in any range, with negatives, decimals and unique draws.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Mathieu Ract",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "npx --yes serve ."
+  }
+}
