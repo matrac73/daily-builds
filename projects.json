@@ -624,5 +624,19 @@
                   ],
         "code":  "https://github.com/matrac73/daily-builds/tree/main/projects/2026-12-16-random-number-generator",
         "demo":  "https://matrac73.github.io/daily-builds/projects/2026-12-16-random-number-generator/"
+    },
+    {
+        "date":  "2026-12-17",
+        "title":  "FlashCards",
+        "tagline":  "A no-build multiple-choice flashcards quiz for JavaScript fundamentals, made with vanilla Web Components.",
+        "stack":  [
+                      "JavaScript",
+                      "Web Components",
+                      "HTML",
+                      "CSS",
+                      "node:test"
+                  ],
+        "code":  "https://github.com/matrac73/daily-builds/tree/main/projects/2026-12-17-flashcards-app",
+        "demo":  "https://matrac73.github.io/daily-builds/projects/2026-12-17-flashcards-app/"
     }
 ]
