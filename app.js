@@ -56,15 +56,17 @@ function clearResults() {
 
 function search() {
   const query = input.value;
+  const terms = parseQuery(query);
   clearResults();
-  if (parseQuery(query).length === 0) {
+  if (terms.length === 0) {
     showMessage("Please enter a food to search for.", "warning");
     input.focus();
     return;
   }
   matches = index.search(query);
   if (matches.length === 0) {
-    showMessage(`No foods match “${query.trim()}”. Try fewer words or a wildcard like “${query.trim()}*”.`, "warning");
+    const hint = terms[0].startsWith("*") ? "fewer words" : `fewer words, or a wildcard such as “*${terms[0]}”`;
+    showMessage(`No foods match “${query.trim()}”. Try ${hint}.`, "warning");
     return;
   }
   showMessage("");
