@@ -1,0 +1,16 @@
+{
+  "name": "calorie-counter",
+  "version": "1.0.0",
+  "description": "Search the USDA MyPyramid food database for calories per portion, in the browser.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build:data": "node scripts/build-data.mjs",
+    "test": "node --test",
+    "start": "npx --yes serve -l 8080 ."
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
