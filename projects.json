@@ -638,5 +638,19 @@
                   ],
         "code":  "https://github.com/matrac73/daily-builds/tree/main/projects/2026-12-17-flashcards-app",
         "demo":  "https://matrac73.github.io/daily-builds/projects/2026-12-17-flashcards-app/"
+    },
+    {
+        "date":  "2026-12-18",
+        "title":  "Calorie Counter",
+        "tagline":  "Search 2,000+ USDA MyPyramid foods for calories per portion, with wildcards, in a no-build static web app.",
+        "stack":  [
+                      "JavaScript",
+                      "HTML",
+                      "CSS",
+                      "Node.js",
+                      "node:test"
+                  ],
+        "code":  "https://github.com/matrac73/daily-builds/tree/main/projects/2026-12-18-calorie-counter-app",
+        "demo":  "https://matrac73.github.io/daily-builds/projects/2026-12-18-calorie-counter-app/"
     }
 ]
