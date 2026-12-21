@@ -652,5 +652,19 @@
                   ],
         "code":  "https://github.com/matrac73/daily-builds/tree/main/projects/2026-12-18-calorie-counter-app",
         "demo":  "https://matrac73.github.io/daily-builds/projects/2026-12-18-calorie-counter-app/"
+    },
+    {
+        "date":  "2026-12-21",
+        "title":  "Boole Bots",
+        "tagline":  "Browser arena game where bots battle with Boolean logic (AND, OR, XOR, NOR, NOT): every collision is a truth table.",
+        "stack":  [
+                      "JavaScript",
+                      "HTML",
+                      "CSS",
+                      "Canvas",
+                      "Node.js (node:test)"
+                  ],
+        "code":  "https://github.com/matrac73/daily-builds/tree/main/projects/2026-12-21-boole-bot-game",
+        "demo":  "https://matrac73.github.io/daily-builds/projects/2026-12-21-boole-bot-game/"
     }
 ]
