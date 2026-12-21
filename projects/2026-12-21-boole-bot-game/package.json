@@ -1,0 +1,15 @@
+{
+  "name": "boole-bots",
+  "version": "1.0.0",
+  "description": "A browser arena where bots battle with Boolean logic: AND, OR, XOR, NOR and NOT.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx --yes http-server -c-1 -p 8080 ."
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
