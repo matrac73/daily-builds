@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   BOT_RADIUS,
   COLLISION_PAUSE,
+  MAX_DEFLECTION,
   SPEED_SCALE,
   createMatch,
   isStalemate,
@@ -53,6 +54,17 @@ test('bots bounce off the walls in a new direction', () => {
   assert.ok(b.x <= 8 - BOT_RADIUS && b.y >= BOT_RADIUS);
   assert.equal(b.vx, -1);
   assert.equal(b.vy, 1);
+});
+
+test('a deflected bounce keeps the speed and still moves away from the wall', () => {
+  for (const deflection of [-MAX_DEFLECTION, -0.1, 0.1, MAX_DEFLECTION]) {
+    // Grazing hit on the east wall: the worst case for flipping back into it.
+    const b = { x: 7.65, y: 4, vx: 0.05, vy: 2 };
+    const speed = Math.hypot(b.vx, b.vy);
+    moveBot(b, 1, 8, deflection);
+    assert.ok(b.vx < 0, `vx should point west (deflection ${deflection})`);
+    assert.ok(Math.abs(Math.hypot(b.vx, b.vy) - speed) < 1e-9);
+  }
 });
 
 test('bots never leave the arena', () => {
@@ -122,6 +134,45 @@ test('tied bots both survive, keep their velocity and collide only once per cont
   assert.equal(b.ties, 1);
   assert.deepEqual([a.vx, b.vx], velocities);
 });
+
+test('seeded random matches play out to a winner or a stalemate', () => {
+  const rng = mulberry32(42);
+  const ops = ['AND', 'OR', 'XOR', 'NOR', 'NOT'];
+  const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+  const pick = (list) => list[Math.floor(rng() * list.length)];
+  for (let game = 0; game < 25; game += 1) {
+    const tiles = new Set();
+    const configs = ['a', 'b', 'c', 'd'].map((id) => {
+      let tile;
+      do tile = { col: Math.floor(rng() * 8), row: Math.floor(rng() * 8) };
+      while (tiles.has(`${tile.col},${tile.row}`));
+      tiles.add(`${tile.col},${tile.row}`);
+      return bot(id, {
+        value: Math.round(rng()),
+        operation: pick(ops),
+        direction: pick(dirs),
+        speed: 1 + Math.floor(rng() * 10),
+        tile,
+      });
+    });
+    const match = createMatch(configs, 8, rng);
+    runUntil(match, () => match.status === 'finished', 600, 1 / 30);
+    const alive = match.bots.filter((b) => b.alive);
+    if (match.winner) assert.deepEqual(alive, [match.winner]);
+    else assert.ok(isStalemate(alive));
+  }
+});
+
+/** Small deterministic PRNG so the simulation test is reproducible. */
+function mulberry32(seed) {
+  let s = seed;
+  return () => {
+    s = (s + 0x6d2b79f5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
 
 test('isStalemate detects matches nobody can win', () => {
   const ones = [bot('a'), bot('b'), bot('c')]; // 1 OR 1 everywhere

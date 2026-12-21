@@ -14,12 +14,11 @@ export function rankBots(bots) {
   );
 }
 
-/** The bot with strictly the most wins (null if nobody has won yet or it's a tie). */
+/** The bot with the most wins, ties broken by leaderboard rank (null before any win). */
 export function topWinner(bots) {
-  const sorted = [...bots].sort((a, b) => b.wins - a.wins);
-  if (!sorted.length || sorted[0].wins === 0) return null;
-  if (sorted[1] && sorted[1].wins === sorted[0].wins) return null;
-  return sorted[0];
+  const most = Math.max(0, ...bots.map((b) => b.wins));
+  if (most === 0) return null;
+  return rankBots(bots).find((b) => b.wins === most);
 }
 
 /** Format seconds as mm:ss. */

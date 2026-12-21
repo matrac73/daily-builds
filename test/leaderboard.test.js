@@ -16,10 +16,16 @@ test('rankBots orders by score, wins, alive status then name', () => {
   );
 });
 
-test('topWinner returns the unique bot with the most wins', () => {
+test('topWinner returns the bot with the most wins', () => {
+  assert.equal(topWinner([]), null);
   assert.equal(topWinner([b('a', 0, 0), b('b', 0, 0)]), null);
-  assert.equal(topWinner([b('a', 2, 0), b('b', 2, 0)]), null);
   assert.equal(topWinner([b('a', 1, 0), b('b', 3, 0)]).name, 'b');
+});
+
+test('topWinner breaks ties on wins with the leaderboard rank', () => {
+  // Same wins: the survivor (better score) is the leader.
+  const leader = topWinner([b('Alan', 1, 1, false), b('Ada', 1, 0), b('Zoe', 0, 1, false)]);
+  assert.equal(leader.name, 'Ada');
 });
 
 test('formatClock renders mm:ss', () => {

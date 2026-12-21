@@ -9,12 +9,14 @@ import { DIRECTIONS } from './config.js';
 export const BOT_RADIUS = 0.32; // tiles
 export const COLLISION_PAUSE = 0.45; // seconds both bots freeze after a collision
 export const SPEED_SCALE = 0.3; // tiles per second for each speed unit
+export const MAX_DEFLECTION = Math.PI / 12; // random spin (±15°) added on wall bounces
 
 /**
  * Build a match from bot configurations:
  * { id, name, value, operation, speed, direction, color, tile: { col, row } }.
+ * `rng` drives the random wall deflections (inject a seeded one for tests).
  */
-export function createMatch(configs, size) {
+export function createMatch(configs, size, rng = Math.random) {
   const bots = configs.map((cfg) => {
     const dir = DIRECTIONS[cfg.direction];
     if (!dir) throw new Error(`Unknown direction: ${cfg.direction}`);
@@ -33,7 +35,7 @@ export function createMatch(configs, size) {
       ties: 0,
     };
   });
-  return { size, bots, elapsed: 0, contacts: new Set(), status: 'ready', winner: null };
+  return { size, bots, rng, elapsed: 0, contacts: new Set(), status: 'ready', winner: null };
 }
 
 /** Bots still competing (not knocked out, even if their fade-out is pending). */
@@ -71,7 +73,7 @@ export function step(match, dt) {
       }
       continue;
     }
-    moveBot(bot, dt, match.size);
+    moveBot(bot, dt, match.size, (match.rng() * 2 - 1) * MAX_DEFLECTION);
   }
 
   detectCollisions(match, events);
@@ -79,26 +81,42 @@ export function step(match, dt) {
   return events;
 }
 
-/** Move a bot and bounce it off the arena walls (mirror reflection). */
-export function moveBot(bot, dt, size) {
+/**
+ * Move a bot and bounce it off the arena walls. The bounce is a mirror
+ * reflection rotated by `deflection` radians, so bots don't get stuck on
+ * periodic paths that never cross; the speed is unchanged.
+ */
+export function moveBot(bot, dt, size, deflection = 0) {
   bot.x += bot.vx * dt;
   bot.y += bot.vy * dt;
   const min = BOT_RADIUS;
   const max = size - BOT_RADIUS;
+  let signX = 0;
+  let signY = 0;
   if (bot.x < min) {
     bot.x = 2 * min - bot.x;
-    bot.vx = Math.abs(bot.vx);
+    signX = 1;
   } else if (bot.x > max) {
     bot.x = 2 * max - bot.x;
-    bot.vx = -Math.abs(bot.vx);
+    signX = -1;
   }
   if (bot.y < min) {
     bot.y = 2 * min - bot.y;
-    bot.vy = Math.abs(bot.vy);
+    signY = 1;
   } else if (bot.y > max) {
     bot.y = 2 * max - bot.y;
-    bot.vy = -Math.abs(bot.vy);
+    signY = -1;
   }
+  if (!signX && !signY) return;
+
+  if (signX) bot.vx = signX * Math.abs(bot.vx);
+  if (signY) bot.vy = signY * Math.abs(bot.vy);
+  const cos = Math.cos(deflection);
+  const sin = Math.sin(deflection);
+  [bot.vx, bot.vy] = [bot.vx * cos - bot.vy * sin, bot.vx * sin + bot.vy * cos];
+  // The deflection must never send the bot back into the wall it just hit.
+  if (signX) bot.vx = signX * Math.abs(bot.vx);
+  if (signY) bot.vy = signY * Math.abs(bot.vy);
 }
 
 function detectCollisions(match, events) {
@@ -140,10 +158,10 @@ function collide(a, b) {
 }
 
 function checkEnd(match, events) {
+  // Wait until knocked-out bots have finished fading out before ending.
+  if (match.bots.some((b) => b.alive && b.eliminated)) return;
   const remaining = contenders(match);
   if (remaining.length <= 1) {
-    // Wait until the loser has finished fading out before declaring victory.
-    if (match.bots.some((b) => b.alive && b.eliminated)) return;
     match.status = 'finished';
     match.winner = remaining[0] ?? null;
     events.push({ type: 'victory', bot: match.winner });
