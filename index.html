@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Boole Bots — Boolean logic arena</title>
+    <meta name="description" content="Configure four bots with a Boolean value and operation, then watch them battle in an arena." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Boole <span>Bots</span></h1>
+      <div class="controls" role="group" aria-label="Game controls">
+        <button id="battle" class="primary" type="button">Battle!</button>
+        <button id="reset" type="button" title="Put the bots back on new random tiles">Reset</button>
+        <button id="randomize" type="button" title="Random values, operations, speeds and directions">Randomize</button>
+        <label class="size">
+          Arena
+          <select id="arena-size" aria-label="Arena size"></select>
+        </label>
+        <div class="clock" aria-label="Elapsed game time">⏱ <time id="clock">00:00</time></div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel config" aria-labelledby="config-title">
+        <h2 id="config-title">Bots</h2>
+        <fieldset id="config-fields">
+          <legend class="sr-only">Bot configuration</legend>
+          <div id="bot-cards" class="cards"></div>
+        </fieldset>
+        <p class="hint">
+          On a collision each bot applies its operation to <em>(its value, the other's value)</em>.
+          Result 1 beats result 0; equal results are a tie. <code>NOT</code> negates the opponent's value.
+        </p>
+      </section>
+
+      <section class="panel arena-panel" aria-labelledby="arena-title">
+        <h2 id="arena-title" class="sr-only">Arena</h2>
+        <p id="status" class="status" role="status">Ready</p>
+        <canvas id="arena" aria-label="Battle arena"></canvas>
+      </section>
+
+      <aside class="side">
+        <section class="panel" aria-labelledby="board-title">
+          <h2 id="board-title">Leaderboard</h2>
+          <table class="board">
+            <thead>
+              <tr><th>#</th><th>Bot</th><th title="Wins">W</th><th title="Losses">L</th><th title="Ties">T</th><th title="Wins − losses">Score</th></tr>
+            </thead>
+            <tbody id="board"></tbody>
+          </table>
+        </section>
+        <section class="panel" aria-labelledby="log-title">
+          <h2 id="log-title">Battle log</h2>
+          <ol id="log" class="log" aria-live="polite"></ol>
+        </section>
+      </aside>
+    </main>
+
+    <template id="bot-card-template">
+      <article class="card">
+        <header>
+          <span class="swatch"></span>
+          <input class="name" type="text" maxlength="20" placeholder="Bot name" aria-label="Bot name" />
+        </header>
+        <p class="error" role="alert"></p>
+        <div class="grid">
+          <label>Value
+            <select class="value"><option value="0">0</option><option value="1">1</option></select>
+          </label>
+          <label>Operation
+            <select class="operation"></select>
+          </label>
+          <label>Speed <output class="speed-out"></output>
+            <input class="speed" type="range" />
+          </label>
+          <label>Direction
+            <select class="direction"></select>
+          </label>
+        </div>
+      </article>
+    </template>
+  </body>
+</html>
