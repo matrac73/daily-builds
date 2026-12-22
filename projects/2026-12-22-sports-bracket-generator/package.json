@@ -1,0 +1,14 @@
+{
+  "name": "sports-bracket-generator",
+  "version": "1.0.0",
+  "description": "Draw, fill in and print single-elimination tournament brackets in the browser.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Draw, fill in and print single-elimination tournament brackets in your browser.">
+    <meta name="color-scheme" content="light dark">
+    <title>Sports Bracket Generator</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <header class="setup">
+      <h1>Sports Bracket Generator</h1>
+      <form id="settings" novalidate>
+        <div class="field field-name">
+          <label for="name">Tournament name</label>
+          <input id="name" name="name" type="text" maxlength="80" autocomplete="off" aria-describedby="name-warning">
+          <p class="warning" id="name-warning" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="startDate">Starts</label>
+          <input id="startDate" name="startDate" type="date" aria-describedby="startDate-warning">
+          <p class="warning" id="startDate-warning" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="endDate">Ends</label>
+          <input id="endDate" name="endDate" type="date" aria-describedby="endDate-warning">
+          <p class="warning" id="endDate-warning" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="teamCount">Teams</label>
+          <input id="teamCount" name="teamCount" type="number" min="2" max="64" step="2" value="8" aria-describedby="teamCount-warning">
+          <p class="warning" id="teamCount-warning" aria-live="polite"></p>
+        </div>
+        <div class="actions">
+          <button id="save" class="primary" type="submit">Create bracket</button>
+          <button id="start-over" type="button" hidden>Start over</button>
+        </div>
+      </form>
+    </header>
+
+    <main>
+      <p id="storage-warning" class="warning" role="alert" hidden>
+        Your browser is blocking storage, so this bracket will be lost when you close the page.
+      </p>
+
+      <section id="empty" class="empty" hidden>
+        <h2>No bracket yet</h2>
+        <p>Fill in the form above to draw one. Any even number of teams works: if the draw isn’t full, the top seeds skip the first round.</p>
+        <button id="example" type="button">Open an example</button>
+      </section>
+
+      <section id="sheet" aria-labelledby="title" hidden>
+        <div class="sheet-header">
+          <div>
+            <h2 id="title"></h2>
+            <p><span id="dates"></span> · <span id="progress"></span></p>
+          </div>
+          <button id="print" type="button">Print</button>
+        </div>
+        <div id="bracket" class="bracket"></div>
+      </section>
+    </main>
+    <noscript>This page needs JavaScript to draw brackets.</noscript>
+  </body>
+</html>
