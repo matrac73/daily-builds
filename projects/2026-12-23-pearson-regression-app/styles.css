@@ -1,0 +1,144 @@
+/* Design tokens. Custom properties inherit through shadow roots, so components use them too. */
+:root {
+  color-scheme: light dark;
+  --page: #f3f5f7;
+  --surface: #ffffff;
+  --hover: #eef2f6;
+  --track: #d5dbe2;
+  --text: #191919;
+  --text-muted: #5c6269;
+  --border: #e3e6ea;
+  --border-strong: #8a929b;
+  --accent: #1b64be;
+  --accent-hover: #1757ac;
+  --on-accent: #ffffff;
+  --link: #1b64be;
+  --error: #b92829;
+  --series-points: #257de0;
+  --series-line: #f47230;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #101112;
+    --surface: #191919;
+    --hover: #282a2c;
+    --track: #41464b;
+    --text: #efefef;
+    --text-muted: #a5a9ad;
+    --border: #2e3134;
+    --border-strong: #6d747b;
+    --accent: #519ced;
+    --accent-hover: #6aabf1;
+    --on-accent: #0b1622;
+    --link: #84b9f3;
+    --error: #f58a8a;
+    --series-points: #338ced;
+    --series-line: #e76624;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  background: var(--page);
+  color: var(--text);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+header p {
+  margin: 0.35rem 0 1.5rem;
+  color: var(--text-muted);
+}
+
+main {
+  display: grid;
+  grid-template-columns: 20rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.card {
+  display: block;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+/* The live region must stay in the page to be announced, but should not add a gap while empty. */
+[role='status']:has(> [hidden]) {
+  position: absolute;
+}
+
+#notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+#notice.error {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+#undo {
+  flex-shrink: 0;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+footer {
+  max-width: 75ch;
+  margin-top: 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 52rem) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

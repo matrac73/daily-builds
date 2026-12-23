@@ -1,0 +1,14 @@
+{
+  "name": "pearson-regression",
+  "version": "1.0.0",
+  "description": "Find out whether two sets of numbers are related, with the Pearson correlation coefficient and a regression line.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pearson Regression</title>
+    <meta name="description" content="Enter or upload paired observations to see how strongly they are related.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Pearson Regression</h1>
+      <p>Are two sets of numbers related? Enter pairs of observations and find out.</p>
+    </header>
+
+    <main>
+      <div class="column">
+        <observation-form class="card"></observation-form>
+        <data-loader class="card"></data-loader>
+      </div>
+
+      <div class="column">
+        <div role="status">
+          <div id="notice" hidden>
+            <span id="notice-text"></span>
+            <button type="button" id="undo" hidden>Undo</button>
+          </div>
+        </div>
+        <results-panel class="card"></results-panel>
+        <scatter-plot class="card"></scatter-plot>
+        <observation-table class="card"></observation-table>
+      </div>
+    </main>
+
+    <footer>
+      <p>
+        |r| below 0.3 reads as no correlation, 0.3 to 0.5 as neutral, 0.5 and above as some correlation.
+        Correlation measures linear association only, and does not show that one variable causes the other.
+      </p>
+    </footer>
+    <noscript>This app needs JavaScript to run its calculations.</noscript>
+  </body>
+</html>
