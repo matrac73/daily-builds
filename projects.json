@@ -679,5 +679,19 @@
                   ],
         "code":  "https://github.com/matrac73/daily-builds/tree/main/projects/2026-12-22-sports-bracket-generator",
         "demo":  "https://matrac73.github.io/daily-builds/projects/2026-12-22-sports-bracket-generator/"
+    },
+    {
+        "date":  "2026-12-23",
+        "title":  "Pearson Regression",
+        "tagline":  "Find out whether two sets of numbers are related, with Pearson\u0027s r, a scatter plot and a regression line.",
+        "stack":  [
+                      "JavaScript",
+                      "Web Components",
+                      "SVG",
+                      "HTML",
+                      "CSS"
+                  ],
+        "code":  "https://github.com/matrac73/daily-builds/tree/main/projects/2026-12-23-pearson-regression-app",
+        "demo":  "https://matrac73.github.io/daily-builds/projects/2026-12-23-pearson-regression-app/"
     }
 ]
